@@ -1,0 +1,3 @@
+# unity-starter
+
+need UNITY_EMAIL UNITY_PASSWORD UNITY_LICENSE
