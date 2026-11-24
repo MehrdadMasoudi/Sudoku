@@ -79,4 +79,21 @@ public class BoardTests
         Assert.AreEqual(5, board.Get(0));
         Assert.AreEqual(7, copy.Get(0));
     }
+    [Test]
+    public void FromString_LoadsValues()
+    {
+        Board board = Board.FromString(
+            "530070000600195000098000060800060003400803001700020006060000280000419005000080079");
+
+        Assert.AreEqual(5, board.Get(0));
+        Assert.AreEqual(0, board.Get(2));
+        Assert.AreEqual(9, board.Get(80));
+    }
+
+    [Test]
+    public void FromString_WrongLength_Throws()
+    {
+        string tooShort = new string('0', 80);
+        Assert.Throws<ArgumentException>(() => Board.FromString(tooShort));
+    }
 }

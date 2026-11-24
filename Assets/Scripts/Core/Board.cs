@@ -55,4 +55,17 @@ public class Board
         }
         return copy;
     }
+    public static Board FromString(string text)
+    {
+        if (text == null || text.Length != CellCount)
+            throw new ArgumentException("Need exactly 81 chars");
+
+        Board board = new Board();
+        for (int i = 0; i < CellCount; i++)
+        {
+            char c = text[i];
+            board.Set(i, c == '.' ? 0 : c - '0');
+        }
+        return board;
+    }
 }
