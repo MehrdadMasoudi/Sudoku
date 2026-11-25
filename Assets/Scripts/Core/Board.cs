@@ -1,4 +1,5 @@
 using System;
+using System.Text;
 
 public class Board
 {
@@ -67,5 +68,14 @@ public class Board
             board.Set(i, c == '.' ? 0 : c - '0');
         }
         return board;
+    }
+    public override string ToString()
+    {
+        StringBuilder text = new StringBuilder(CellCount);
+        for (int i = 0; i < CellCount; i++)
+        {
+            text.Append(cells[i]);
+        }
+        return text.ToString();
     }
 }

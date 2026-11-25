@@ -1,0 +1,16 @@
+{
+    "name": "Sudoku.Game",
+    "rootNamespace": "",
+    "references": [
+        "GUID:fe5938b2f58e5fa4fb188f2a51f75a6f"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": true
+}

@@ -28,4 +28,14 @@ public class SudokuValidator
         }
         return true;
     }
+    public static int[] GetPeers(int index)
+    {
+        return Peers[index];
+    }
+    public static bool CanPlaceIgnoringSelf(Board board, int index, int value)
+    {
+        foreach (int peer in GetPeers(index))
+            if (board.Get(peer) == value) return false;
+        return true;
+    }
 }
