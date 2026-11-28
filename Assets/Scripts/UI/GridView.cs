@@ -11,7 +11,7 @@ public class GridView : MonoBehaviour
     [SerializeField] private Color playerColor = new Color(0.18f, 0.44f, 0.87f);
     [SerializeField] private Color noteColor = new Color(0.42f, 0.48f, 0.60f);
 
-    [Header("Cell background")]
+    [Header("Cell backgrounds")]
     [SerializeField] private Color normalBackground = Color.white;
     [SerializeField] private Color relatedBackground = new Color(0.89f, 0.91f, 0.96f);
     [SerializeField] private Color sameDigitBackground = new Color(0.74f, 0.82f, 0.96f);
@@ -168,8 +168,8 @@ public class GridView : MonoBehaviour
         text.color = noteColor;
         text.alignment = TextAnchor.MiddleCenter;
         text.resizeTextForBestFit = true;
-        text.resizeTextMinSize = 6;
-        text.resizeTextMaxSize = 30;
+        text.resizeTextMinSize = 10;
+        text.resizeTextMaxSize = 50;
         text.raycastTarget = false;
         return text;
     }
