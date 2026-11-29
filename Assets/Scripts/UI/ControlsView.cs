@@ -16,6 +16,8 @@ public class ControlsView : MonoBehaviour
     [SerializeField] private Color notesOnColor = new Color(0.18f, 0.44f, 0.87f);
     [SerializeField] private Color notesOffColor = new Color(0.87f, 0.89f, 0.94f);
 
+    [Header("Notes button")]
+    [SerializeField] private float unavailableAlpha = 0.35f;
     private GameSession session;
     private bool notesMode;
 
@@ -73,14 +75,23 @@ public class ControlsView : MonoBehaviour
     private void Refresh()
     {
         bool classic = session.Mode == GameMode.Classic;
-        undoButton.gameObject.SetActive(classic);
-        eraseButton.gameObject.SetActive(classic);
-        checkButton.gameObject.SetActive(classic);
-        undoButton.interactable = session.CanUndo;
+        SetUnavailable(undoButton, !classic);
+        SetUnavailable(eraseButton, !classic);
+        SetUnavailable(checkButton, !classic);
+
+        undoButton.interactable = classic && session.CanUndo;
+        eraseButton.interactable = classic;
+        checkButton.interactable = classic;
 
         for (int i = 0; i < padButtons.Length; i++)
             padButtons[i].interactable = session.DigitCount(i + 1) < Board.Size;
 
         ((Image)notesButton.targetGraphic).color = notesMode ? notesOnColor : notesOffColor;
+    }
+    private void SetUnavailable(Button button, bool unavialble)
+    {
+        CanvasGroup group = button.GetComponent<CanvasGroup>();
+        if (group == null) group = button.gameObject.AddComponent<CanvasGroup>();
+        group.alpha = unavialble ? unavailableAlpha : 1f;
     }
 }
