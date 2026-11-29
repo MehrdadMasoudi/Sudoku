@@ -7,8 +7,8 @@ on:
   workflow_dispatch: # optional manual trigger for testing
     inputs:
       version:
-      description: "Release version"
-      required: false
+        description: "Release version, for example v1.0.0"
+        required: false
 
 permissions:
   contents: write # required to create a GitHub Release
